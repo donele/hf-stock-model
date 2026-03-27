@@ -46,16 +46,16 @@ This code is not standalone. It assumes an internal trading environment.
 
 ```mermaid
 flowchart LR
-    A[tsthf.exe<br/>run harness] --> B[Shf(...)<br/>pipeline entrypoint]
-    A --> C[smodel(...)<br/>offline model workflows]
-    B --> D[HFGetData + SQL<br/>universe + tick sources]
-    B --> E[GetDataFunc/GetEventDataFunc<br/>per-symbol data loading]
-    E --> F[SigC<br/>feature + target construction]
-    F --> G[HedgeC<br/>predictor hedging]
-    G --> H[coVar<br/>rolling covariance windows]
-    H --> I[HFWeights<br/>calcWeights()]
-    I --> J[HFWrite<br/>DB + file outputs]
-    C --> K[modelObj + TreeBoost<br/>fit/analyze/predict/bin]
+    A["tsthf.exe\nrun harness"] --> B["Shf pipeline entrypoint"]
+    A --> C["smodel offline model workflows"]
+    B --> D["HFGetData + SQL\nuniverse + tick sources"]
+    B --> E["GetDataFunc / GetEventDataFunc\nper-symbol data loading"]
+    E --> F["SigC\nfeature and target construction"]
+    F --> G["HedgeC\npredictor hedging"]
+    G --> H["coVar\nrolling covariance windows"]
+    H --> I["HFWeights\ncalcWeights"]
+    I --> J["HFWrite\nDB and file outputs"]
+    C --> K["modelObj + TreeBoost\nfit / analyze / predict / bin"]
     K --> J
 ```
 
